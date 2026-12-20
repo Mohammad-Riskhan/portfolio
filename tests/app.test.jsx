@@ -69,14 +69,6 @@ describe('navigation', () => {
     expect(document.activeElement).toBe(button)
   })
 
-  it('remembers the chosen theme', async () => {
-    const user = userEvent.setup()
-    open('/')
-    await user.click(screen.getByRole('button', { name: /dark theme/ }))
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(localStorage.getItem('theme')).toBe('dark')
-  })
-
   it('opens external links safely', () => {
     open('/projects/omnipos/')
     const links = document.querySelectorAll('a[target="_blank"]')

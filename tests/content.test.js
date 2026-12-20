@@ -32,7 +32,7 @@ describe('content', () => {
   })
 
   it('has every portrait size', () => {
-    for (const width of [480, 960]) expect(existsSync(`public/portrait-${width}.webp`)).toBe(true)
+    for (const width of [520, 880]) expect(existsSync(`public/portrait-${width}.webp`)).toBe(true)
   })
 
   it('links to a CV that exists', () => {

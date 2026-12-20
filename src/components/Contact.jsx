@@ -17,7 +17,7 @@ export function Contact() {
   }
 
   return (
-    <section aria-labelledby="contact-title" className="section wrap" id="contact">
+    <section aria-labelledby="contact-title" className="section wrap closing" id="contact">
       <SectionHeading id="contact-title" title="Contact">
         Hiring an intern or junior engineer? Email is the best way to reach me.
       </SectionHeading>

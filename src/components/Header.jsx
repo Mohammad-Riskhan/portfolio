@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { profile } from '../data/profile.js'
 import { Icon } from './Icon.jsx'
-import { ThemeToggle } from './ThemeToggle.jsx'
 
 const links = [
   { to: '/#projects', label: 'Projects' },
@@ -47,7 +46,6 @@ export function Header() {
             </li>
           </ul>
         </nav>
-        <ThemeToggle />
         <button
           aria-controls="site-nav"
           aria-expanded={open}

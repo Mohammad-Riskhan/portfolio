@@ -1,4 +1,4 @@
-.case { padding-top: var(--space-3); }
+.case { padding-block: var(--space-3) var(--space-5); }
 .case__header { display: grid; gap: 0.9rem; justify-items: start; }
 .case__kind { color: var(--accent); font-size: var(--text-xl); font-weight: 700; }
 .case__summary { font-size: var(--text-lg); max-width: 56ch; }
@@ -8,7 +8,7 @@
 .case__cover .screenshot { border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 
 .case__section { border-top: 1px solid var(--rule); display: grid; gap: var(--space-2) clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); margin-top: var(--space-4); padding-top: var(--space-4); }
-.case__section h2 { font-size: var(--text-xl); font-stretch: 108%; letter-spacing: -0.01em; }
+.case__section h2 { font-size: var(--text-2xl); }
 .case__section h3 { font-size: var(--text-lg); margin-bottom: 0.5rem; }
 .case__section .stack { font-size: var(--text-base); }
 .features { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
@@ -17,13 +17,13 @@
 
 /* Each step is a flat block with a visible edge, like the blocks on the home page. */
 .flow { display: grid; gap: 0.9rem; }
-.flow li { background: var(--surface); border-bottom: 5px solid var(--lilac-side); border-radius: var(--radius); display: grid; gap: 0.2rem 1.5rem; grid-template-columns: 11rem 1fr; padding: 0.9rem 1.2rem; }
+.flow li { background: var(--surface); border-bottom: 5px solid var(--ember-side); border-radius: var(--radius); display: grid; gap: 0.2rem 1.5rem; grid-template-columns: 11rem 1fr; padding: 0.9rem 1.2rem; }
 .case__section .flow h3 { font-size: var(--text-base); line-height: 1.6; margin: 0; }
 
 .gallery { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-5); }
 .case__next { border-top: 1px solid var(--rule); margin-top: var(--space-4); max-width: none; padding-top: var(--space-4); }
 
-.not-found { display: grid; gap: var(--space-2); padding-block: var(--space-6) 0; }
+.not-found { display: grid; gap: var(--space-2); padding-block: var(--space-6); }
 
 @media (max-width: 760px) {
   .case__section, .gallery, .decisions, .flow li { grid-template-columns: minmax(0, 1fr); }

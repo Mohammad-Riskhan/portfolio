@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--paper) radial-gradient(90rem 60rem at 70% -10rem, var(--teal), transparent) no-repeat;
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--text-base);
@@ -16,9 +16,10 @@ body {
 }
 
 h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
-h1, h2 { font-stretch: 118%; font-weight: 700; letter-spacing: -0.025em; }
-h1 { font-size: var(--text-hero); letter-spacing: -0.035em; line-height: 1; }
-h2 { font-size: var(--text-2xl); }
+/* Tall, narrow capitals, like a film poster. */
+h1, h2 { font-stretch: 62%; font-weight: 750; letter-spacing: -0.01em; line-height: 0.9; text-transform: uppercase; word-spacing: 0.08em; }
+h1 { font-size: var(--text-hero); line-height: 0.84; }
+h2 { font-size: var(--text-3xl); }
 h3 { font-size: var(--text-xl); font-weight: 700; }
 h4 { font-size: var(--text-base); font-weight: 700; }
 p { max-width: 62ch; text-wrap: pretty; }

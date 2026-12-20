@@ -38,9 +38,9 @@ figcaption { color: var(--ink-soft); font-size: var(--text-sm); margin-top: 0.7r
 .plain-list li::before { background: var(--accent); border-radius: 2px; content: ''; height: 0.4rem; left: 0; position: absolute; top: 0.62em; width: 0.4rem; }
 
 /* A block with four visible faces. --w width, --h height, --d depth. */
-.slab { --front: var(--light); --top: var(--light-top); --side: var(--light-side); --label: #15151f; height: var(--h); position: relative; transform-style: preserve-3d; width: var(--w); }
-.slab[data-tone='dark'] { --front: var(--dark); --top: var(--dark-top); --side: var(--dark-side); --label: #ffffff; }
-.slab[data-tone='lilac'] { --front: var(--lilac); --top: var(--lilac-top); --side: var(--lilac-side); }
+.slab { --front: var(--pale); --top: var(--pale-top); --side: var(--pale-side); --label: #08191f; height: var(--h); position: relative; transform-style: preserve-3d; width: var(--w); }
+.slab[data-tone='wine'] { --front: var(--wine); --top: var(--wine-top); --side: var(--wine-side); --label: #ffffff; }
+.slab[data-tone='ember'] { --front: var(--ember); --top: var(--ember-top); --side: var(--ember-side); --label: #1f0a02; }
 .slab__face { backface-visibility: hidden; position: absolute; }
 .slab__front { align-items: center; background: var(--front); color: var(--label); display: flex; gap: 0.6rem; inset: 0; justify-content: space-between; padding-inline: 1.1rem; transform: translateZ(calc(var(--d) / 2)); white-space: nowrap; }
 .slab__top { background: var(--top); height: var(--d); left: 0; top: calc(50% - var(--d) / 2); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); width: 100%; }

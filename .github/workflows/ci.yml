@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, development]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,3 +24,43 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  # Uploads the checked build over SFTP. Runs only for main and never deletes files on the server.
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: deploy
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Upload to the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          USERNAME: ${{ secrets.DEPLOY_USER }}
+          TARGET: ${{ secrets.DEPLOY_PATH }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          for name in HOST PORT USERNAME TARGET SSH_KEY KNOWN_HOSTS; do
+            [ -n "${!name}" ] || { echo "::error::A deploy secret is missing: $name"; exit 1; }
+          done
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          # "ls index.html" stops the upload if the folder is not the live site.
+          # Assets go first, so a new page never points to a file that is not there yet.
+          printf '%s\n' "cd \"$TARGET\"" 'ls index.html' 'put -r dist/assets' 'put -r dist/*' > upload.txt
+          sftp -b upload.txt -P "$PORT" -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$USERNAME@$HOST"

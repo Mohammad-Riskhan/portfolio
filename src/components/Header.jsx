@@ -1,52 +1,65 @@
-import Icon from './Icons.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import { profile } from '../data/profile.js'
+import { Icon } from './Icon.jsx'
+import { ThemeToggle } from './ThemeToggle.jsx'
 
-const navigation = [
-  ['About', '#about'],
-  ['Skills', '#skills'],
-  ['Projects', '#projects'],
-  ['In progress', '#ongoing'],
-  ['Education', '#education'],
+const links = [
+  { to: '/#projects', label: 'Projects' },
+  { to: '/#how', label: 'How I build' },
+  { to: '/#skills', label: 'Skills' },
+  { to: '/#about', label: 'About' },
+  { to: '/#contact', label: 'Contact' },
 ]
 
-function Header({ theme, onToggleTheme }) {
+export function Header() {
+  const location = useLocation()
+  // Remembering where the menu was opened closes it on navigation without an effect.
+  const [openedAt, setOpenedAt] = useState(null)
+  const open = openedAt === location.key
+  const menuButton = useRef(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenedAt(null)
+        menuButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
   return (
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="Mohammad Riskhan, home">
-        <span className="brand-mark">MR</span>
-        <span className="brand-name">Mohammad Riskhan</span>
-      </a>
-      <nav className="main-nav" aria-label="Main navigation">
-        {navigation.map(([label, href]) => (
-          <a key={href} href={href}>{label}</a>
-        ))}
-      </nav>
-      <div className="header-actions flex items-center gap-2">
-        <a className="header-download" href="/Riskhan_CV.pdf" download="Riskhan_CV.pdf">
-          Download CV
-        </a>
+      <div className="wrap site-header__row">
+        <Link className="site-name" to="/">{profile.name}</Link>
+        <nav aria-label="Main" className="site-nav" data-open={open} id="site-nav">
+          <ul>
+            {links.map(({ to, label }) => (
+              <li key={to}>
+                <Link onClick={() => setOpenedAt(null)} to={to}>{label}</Link>
+              </li>
+            ))}
+            <li>
+              <a className="site-nav__cv" download href={profile.cv}>Download CV</a>
+            </li>
+          </ul>
+        </nav>
+        <ThemeToggle />
         <button
-          aria-checked={theme === 'light'}
-          aria-label="Light theme"
-          className="theme-toggle"
-          onClick={onToggleTheme}
-          role="switch"
+          aria-controls="site-nav"
+          aria-expanded={open}
+          aria-label="Menu"
+          className="icon-button menu-button"
+          onClick={() => setOpenedAt(open ? null : location.key)}
+          ref={menuButton}
           type="button"
         >
-          <span aria-hidden="true" className="theme-toggle-track">
-            <Icon className="theme-sun" name="sun" size={12} />
-            <Icon className="theme-moon" name="moon" size={12} />
-            <span className="theme-toggle-thumb" />
-          </span>
-          <span aria-hidden="true" className="theme-toggle-label">
-            {theme === 'dark' ? 'Dark' : 'Light'}
-          </span>
+          <Icon name={open ? 'close' : 'menu'} />
         </button>
-        <a className="header-contact" href="#contact">
-          Let&apos;s talk <Icon name="arrow" size={15} />
-        </a>
       </div>
     </header>
   )
 }
-
-export default Header

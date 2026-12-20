@@ -1,8 +1,8 @@
 import { About } from '../components/About.jsx'
 import { Contact } from '../components/Contact.jsx'
 import { HowItWorks } from '../components/HowItWorks.jsx'
-import { PortraitStage } from '../components/PortraitStage.jsx'
 import { ProjectList } from '../components/ProjectList.jsx'
+import { Scene } from '../components/Scene.jsx'
 import { Skills } from '../components/Skills.jsx'
 import { profile } from '../data/profile.js'
 
@@ -10,6 +10,7 @@ export function HomePage() {
   return (
     <>
       <section aria-labelledby="hero-title" className="hero wrap">
+        <Scene />
         <div className="hero__text">
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero__role">{profile.role}</p>
@@ -26,12 +27,13 @@ export function HomePage() {
             ))}
           </dl>
         </div>
-        <PortraitStage />
       </section>
-      <ProjectList />
-      <HowItWorks />
-      <Skills />
-      <About />
+      <div className="reel">
+        <ProjectList />
+        <HowItWorks />
+        <Skills />
+        <About />
+      </div>
       <Contact />
     </>
   )

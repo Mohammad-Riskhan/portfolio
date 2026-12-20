@@ -5,7 +5,7 @@
 ```text
 src/
   data/         Content. No JSX.
-  lib/          Plain functions: metadata, theme
+  lib/          Plain functions: page metadata
   components/   Page sections and shared parts
   pages/        One component per route
   styles/       Design tokens first, then base, layout and sections
@@ -28,10 +28,11 @@ Pages use components, components use `data` and `lib`, and nothing points back u
 |---|---|
 | Prerender instead of a client-only app | Search engines and link previews get real content. The previous version sent an empty page. |
 | Hydrate only when the HTML matches the URL | The current host answers unknown paths with the home page. Hydrating that HTML on another route would break, so the app renders from scratch there. |
-| Plain CSS with tokens instead of Tailwind | The site is small. One token file controls both themes. |
+| Plain CSS with tokens instead of Tailwind | The site is small. One token file holds every colour and size. |
 | Email link instead of a contact form | The old form only opened the visitor's email app. A link and a copy button do the same without pretending to send anything. |
 | No photo-sequence background | It shipped about 5.8 MB of images and reduced text contrast. |
-| Theme set by `public/theme-init.js` | It runs before first paint, and being a separate file it works with a strict Content-Security-Policy. |
+| One dark theme | The design is built around a dark studio portrait. A light version would lose the scene, so there is no theme switch. |
+| Fixed scene behind the home page | `Scene.jsx` stays still while the sections scroll over it, and shows again behind the contact section. |
 | 3D with CSS transforms instead of a WebGL library | The blocks are plain elements, so the 3D adds no JavaScript library and the text in it stays sharp. |
 | One card layout for every project | Visitors learn it once. The picture is always first and the text always second. |
 | Skills in a table | Level and area are both visible without a legend. |

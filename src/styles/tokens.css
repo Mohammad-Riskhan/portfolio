@@ -1,0 +1,80 @@
+/* Colour idea: a light photo studio. Neutral surfaces, ink, and one lilac taken from the portrait's tie. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --paper: #eceef3;
+  --surface: #ffffff;
+  --sunken: #e1e4ec;
+  --ink: #15151f;
+  --ink-soft: #51525f;
+  --rule: #d3d6e0;
+  --rule-strong: #7f8292;
+  --accent: #6b35a0;
+  --button: #15151f;
+  --button-hover: #6b35a0;
+  --on-button: #ffffff;
+  --live: #0b6b47;
+  --progress: #7a5200;
+  --shadow: 0 1px 2px rgb(21 21 31 / 8%), 0 18px 40px -18px rgb(21 21 31 / 28%);
+
+  /* The three blocks: front, top and side of each. The same in both themes unless overridden. */
+  --lilac: #c7a3e6;
+  --lilac-top: #dfc9f3;
+  --lilac-side: #9f78c4;
+  --dark: #2a2a38;
+  --dark-top: #454557;
+  --dark-side: #181822;
+  --light: #ffffff;
+  --light-top: #f4f5f9;
+  --light-side: #b9bdcb;
+
+  --font: 'Archivo', system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  --text-hero: clamp(2.7rem, 1.6rem + 4.4vw, 4.75rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(4.5rem, 3rem + 5vw, 7rem);
+  --radius: 10px;
+  --radius-lg: 20px;
+  --card-pad: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #121219;
+  --surface: #1d1d28;
+  --sunken: #282835;
+  --ink: #f0eef5;
+  --ink-soft: #b3b1c0;
+  --rule: #343442;
+  --rule-strong: #858397;
+  --accent: #d3b4ef;
+  --button: #f0eef5;
+  --button-hover: #d3b4ef;
+  --on-button: #15151f;
+  --live: #6fd6a8;
+  --progress: #f3c565;
+  --shadow: 0 18px 40px -18px rgb(0 0 0 / 70%);
+  --dark: #3b3b4e;
+  --dark-top: #56566c;
+  --dark-side: #262633;
+  --light: #e6e7ee;
+  --light-top: #ffffff;
+  --light-side: #a3a7b6;
+}

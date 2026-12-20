@@ -1,0 +1,49 @@
+.button {
+  align-items: center;
+  background: var(--button);
+  border: 1px solid var(--button);
+  border-radius: var(--radius);
+  color: var(--on-button);
+  display: inline-flex;
+  font-weight: 600;
+  gap: 0.4rem;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.25rem;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms;
+}
+.button:hover { background: var(--button-hover); border-color: var(--button-hover); color: var(--on-button); }
+.button--quiet { background: transparent; border-color: var(--rule-strong); color: var(--ink); }
+.button--quiet:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
+
+.text-link { align-items: center; display: inline-flex; font-weight: 600; gap: 0.35rem; min-height: 1.9rem; }
+.actions { align-items: center; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.status { align-items: center; display: inline-flex; font-size: var(--text-sm); font-weight: 600; gap: 0.5rem; }
+.status::before { border-radius: 50%; content: ''; height: 0.65rem; width: 0.65rem; }
+.status[data-tone='live'] { color: var(--live); }
+.status[data-tone='live']::before { background: var(--live); }
+.status[data-tone='progress'] { color: var(--progress); }
+.status[data-tone='progress']::before { border: 2px solid var(--progress); }
+
+.stack { display: flex; flex-wrap: wrap; font-size: var(--text-sm); gap: 0.4rem; }
+.stack li { background: var(--sunken); border-radius: 6px; padding: 0.15rem 0.6rem; }
+
+.screenshot { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); width: 100%; }
+figcaption { color: var(--ink-soft); font-size: var(--text-sm); margin-top: 0.7rem; }
+
+.plain-list { display: grid; gap: 0.5rem; max-width: 62ch; }
+.plain-list li { padding-left: 1.2rem; position: relative; }
+.plain-list li::before { background: var(--accent); border-radius: 2px; content: ''; height: 0.4rem; left: 0; position: absolute; top: 0.62em; width: 0.4rem; }
+
+/* A block with four visible faces. --w width, --h height, --d depth. */
+.slab { --front: var(--light); --top: var(--light-top); --side: var(--light-side); --label: #15151f; height: var(--h); position: relative; transform-style: preserve-3d; width: var(--w); }
+.slab[data-tone='dark'] { --front: var(--dark); --top: var(--dark-top); --side: var(--dark-side); --label: #ffffff; }
+.slab[data-tone='lilac'] { --front: var(--lilac); --top: var(--lilac-top); --side: var(--lilac-side); }
+.slab__face { backface-visibility: hidden; position: absolute; }
+.slab__front { align-items: center; background: var(--front); color: var(--label); display: flex; gap: 0.6rem; inset: 0; justify-content: space-between; padding-inline: 1.1rem; transform: translateZ(calc(var(--d) / 2)); white-space: nowrap; }
+.slab__top { background: var(--top); height: var(--d); left: 0; top: calc(50% - var(--d) / 2); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); width: 100%; }
+.slab__right, .slab__left { background: var(--side); height: 100%; left: calc(50% - var(--d) / 2); top: 0; width: var(--d); }
+.slab__right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.slab__left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }

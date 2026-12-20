@@ -1,0 +1,298 @@
+/**
+ * Project content. Rules for editing:
+ * - `features` lists only what exists in the source code today.
+ * - Anything not built yet goes in `planned`, which is always labelled as planned.
+ * - `repos` must be public, non-empty repositories.
+ */
+export const projects = [
+  {
+    slug: 'omnipos',
+    name: 'OmniPOS',
+    kind: 'Multi-tenant cloud point of sale',
+    status: { label: 'Live', tone: 'live' },
+    flagship: true,
+    summary:
+      'Lets many shops share one system without seeing each other’s data. Owners manage stock and staff, cashiers sell, and a platform admin manages subscriptions.',
+    description:
+      'OmniPOS is a multi-tenant cloud point of sale built with React, Spring Boot and MySQL: tenant isolation, batch stock and role-based access.',
+    stack: ['Java 17', 'Spring Boot 3.4', 'Spring Security', 'JWT', 'Spring Data JPA', 'MySQL', 'React 19', 'Tailwind CSS', 'Vite'],
+    live: { url: 'https://pos.riskhan.me', label: 'Open the live app', note: 'The live app opens at a sign-in page.' },
+    repos: [{ url: 'https://github.com/Mohammad-Riskhan/POS-system', label: 'Source on GitHub' }],
+    problem:
+      'A small shop needs to know what is on the shelf, what each delivery cost and who sold what. Running a separate installation for every shop is expensive to maintain, so OmniPOS is designed to host many businesses in one deployment and keep their data apart.',
+    features: [
+      {
+        title: 'Platform admin',
+        items: [
+          'Register, edit, suspend and remove businesses',
+          'Create subscription plans and assign them to a business',
+          'See each business’s subscription history',
+        ],
+      },
+      {
+        title: 'Business owner',
+        items: [
+          'Manage products, suppliers, stock batches and cashier accounts',
+          'See revenue, recent orders and low-stock items',
+          'Review past orders and their receipts',
+        ],
+      },
+      {
+        title: 'Cashier',
+        items: [
+          'Search products, build a cart and take cash, card or QR payment types',
+          'Add a customer or sell to a walk-in',
+          'Print a receipt with an invoice number that belongs to that shop',
+        ],
+      },
+    ],
+    architecture: [
+      { name: 'React app', detail: 'Routes are guarded by role. Axios attaches the token to each request.' },
+      { name: 'JWT filter', detail: 'Verifies the token, then reloads the user so a disabled account loses access.' },
+      { name: 'Controllers', detail: 'Check the role with method security and pass DTOs, never entities.' },
+      { name: 'Services', detail: 'Hold the business rules, tenant checks and transactions.' },
+      { name: 'MySQL', detail: 'One shared schema. Tenant-owned tables carry a business ID.' },
+    ],
+    decisions: [
+      {
+        title: 'The server decides which shop you belong to',
+        body: 'The business ID comes from the signed-in user, not from the request. Services then compare it with the owner of every item, batch, customer and order they load, so changing an ID in a request does not open another shop’s data.',
+      },
+      {
+        title: 'Stock lives in batches, not in one number',
+        body: 'Each delivery is stored with its own quantity, price, supplier and date. A sale draws from the oldest batch first and records which batch every unit came from. A composite index supports that lookup.',
+      },
+      {
+        title: 'A sale is one transaction',
+        body: 'Stock checks, deductions, order lines and the total are saved together. If any product is short, nothing is sold and the cashier sees how many are available.',
+      },
+      {
+        title: 'Invoice numbers belong to each shop',
+        body: 'Every business starts at INV-0001. A unique constraint on business and reference stops two orders in the same shop from sharing a number.',
+      },
+    ],
+    improvements: [
+      'Lock batch rows during checkout, so two cashiers cannot sell the same last unit.',
+      'Replace Hibernate’s automatic schema updates with Flyway migrations, as Yummy POS and the payroll system do.',
+      'Add checkout tests. The current tests cover subscriptions, CORS and application start-up.',
+    ],
+    shots: [
+      { file: 'omnipos-terminal', alt: 'OmniPOS billing terminal with a product grid on the left and an invoice cart totalling LKR 2,930.00 on the right', caption: 'Cashier terminal with stock counts and the cart' },
+      { file: 'omnipos-owner', alt: 'OmniPOS business owner dashboard showing revenue, orders, low-stock alerts and recent transactions', caption: 'Owner dashboard with low-stock alerts' },
+      { file: 'omnipos-subscriptions', alt: 'OmniPOS platform admin page listing three subscription plans and tenant counts', caption: 'Subscription plans, managed by the platform admin' },
+    ],
+  },
+  {
+    slug: 'yummy-pos',
+    name: 'Yummy POS',
+    kind: 'Restaurant point of sale',
+    status: { label: 'In progress', tone: 'progress' },
+    summary:
+      'Tables, kitchen tickets and recipes for one restaurant. Sending a dish to the kitchen takes its ingredients out of stock.',
+    description:
+      'Yummy POS is a restaurant point of sale built with Spring Boot, MySQL and React: recipe-based stock, kitchen tickets, row locking and API tests.',
+    stack: ['Java 17', 'Spring Boot 4.2', 'Spring Security', 'Flyway', 'MySQL', 'React 19', 'TanStack Query', 'Formik', 'shadcn/ui', 'Tailwind CSS'],
+    repos: [
+      { url: 'https://github.com/Mohammad-Riskhan/yummy-hotel-backend/tree/development', label: 'Backend on GitHub' },
+      { url: 'https://github.com/Mohammad-Riskhan/yummy-hotel/tree/development', label: 'Frontend on GitHub' },
+    ],
+    problem:
+      'A restaurant sells dishes but buys ingredients. Counting plates sold does not say how much chicken is left or what a kottu really costs. Yummy POS links every dish to a recipe. It is designed to run offline on a single Windows PC.',
+    features: [
+      {
+        title: 'Front of house',
+        items: [
+          'Dine-in, takeaway and delivery orders, with a table overview',
+          'Kitchen tickets that print only the newly sent lines',
+          'Void a sent line or cancel an order, with a reason',
+        ],
+      },
+      {
+        title: 'Menu and stock',
+        items: [
+          'Recipes per portion, with cost and gross profit for each dish',
+          'Purchases that update the average ingredient cost',
+          'Wastage, adjustments, low-stock list and a full movement history',
+        ],
+      },
+      {
+        title: 'Access',
+        items: [
+          'Admin, manager and cashier roles',
+          'Forced password change at first sign-in',
+          'Account lock after five wrong passwords',
+        ],
+      },
+    ],
+    planned: ['Discounts with manager approval', 'Payments, bills and refunds', 'Dashboard and reports'],
+    architecture: [
+      { name: 'React pages', detail: 'Pages arrange feature components. Nothing in the UI calls Axios directly.' },
+      { name: 'Query hooks', detail: 'TanStack Query owns server data and refreshes what each action changed.' },
+      { name: 'REST API', detail: 'Controllers validate DTOs and check roles.' },
+      { name: 'Services', detail: 'One service owns every stock change and writes a movement record for it.' },
+      { name: 'MySQL', detail: 'Flyway migrations define the schema. Hibernate only validates it.' },
+    ],
+    decisions: [
+      {
+        title: 'Stock moves when the kitchen gets the order',
+        body: 'Ingredients are used when cooking starts, not when the bill is paid. Deducting at that point keeps the low-stock warning honest during service.',
+      },
+      {
+        title: 'Old orders keep their old prices',
+        body: 'The name, price, recipe and ingredient cost are copied onto the order line. Changing the menu tomorrow does not rewrite yesterday’s profit.',
+      },
+      {
+        title: 'Rows are locked in a fixed order',
+        body: 'The order is locked first, then ingredients by ID. Two orders that share ingredients queue up instead of deadlocking or overwriting each other’s stock.',
+      },
+      {
+        title: 'The access token stays in memory',
+        body: 'Short-lived access tokens never touch localStorage. The refresh token is an HttpOnly, SameSite=Strict cookie that the server can revoke.',
+      },
+    ],
+    testing:
+      '49 API tests run against a real MySQL database and cover sign-in, users, menu, stock and orders. All of them passed on a clean database in December 2026.',
+    improvements: ['Finish payments, so an order can be closed.', 'Add component tests to the frontend, which has none yet.'],
+    shots: [
+      { file: 'yummy-order', alt: 'Yummy POS order screen for Table 1 with a menu grid and two lines already sent to the kitchen', caption: 'Table order with lines sent to the kitchen' },
+      { file: 'yummy-movements', alt: 'Yummy POS stock movement list showing ingredient changes, remaining stock and the order that caused each one', caption: 'Every ingredient change names the order behind it' },
+      { file: 'yummy-tables', alt: 'Yummy POS table overview with six tables, two of them occupied', caption: 'Table overview' },
+    ],
+  },
+  {
+    slug: 'payroll',
+    name: 'Payroll System',
+    kind: 'Sri Lankan payroll and HR',
+    status: { label: 'In progress', tone: 'progress' },
+    summary:
+      'Calculates EPF, ETF, APIT tax, overtime and no-pay from dated rules, and refuses to recalculate a month that has been locked.',
+    description:
+      'A Sri Lankan payroll system built with Spring Boot, MySQL and React: EPF, ETF and APIT calculation, dated statutory rules and locked payroll runs.',
+    stack: ['Java 17', 'Spring Boot', 'Spring Security', 'JWT', 'Hibernate Envers', 'Flyway', 'MySQL', 'React 19', 'Vite'],
+    repos: [{ url: 'https://github.com/Mohammad-Riskhan/payroll-system', label: 'Source on GitHub' }],
+    problem:
+      'Sri Lankan payroll combines provident fund contributions, progressive income tax, overtime and unpaid leave. The rates change over time, but a payslip from last year must still show last year’s numbers.',
+    features: [
+      {
+        title: 'Calculation',
+        items: [
+          'EPF, ETF and progressive APIT tax',
+          'Overtime, no-pay days, allowances and loan instalments',
+          'An itemised payslip for each employee',
+        ],
+      },
+      {
+        title: 'HR records',
+        items: ['Employees, departments and designations', 'Attendance and overtime', 'Leave requests and staff loans'],
+      },
+      {
+        title: 'Control',
+        items: [
+          'Six roles, from super admin to employee',
+          'Monthly EPF contribution report and bank transfer file',
+          'Audit history for key records',
+        ],
+      },
+    ],
+    architecture: [
+      { name: 'React app', detail: 'Screens for staff, attendance, payroll runs, rules and reports.' },
+      { name: 'REST API', detail: 'JWT sign-in with role checks on each endpoint.' },
+      { name: 'Payroll engine', detail: 'Collects attendance, overtime, components and loans for each employee.' },
+      { name: 'Statutory strategy', detail: 'An interface that isolates the Sri Lankan formulas from the engine.' },
+      { name: 'MySQL', detail: 'Flyway schema with dated rule rows and audit tables.' },
+    ],
+    decisions: [
+      {
+        title: 'Rates are data, not code',
+        body: 'Each rate is stored with the date it takes effect. The engine asks for the rule that applied at the end of the pay period, so a new rate is a new row rather than a new release.',
+      },
+      {
+        title: 'Formulas sit behind an interface',
+        body: 'The engine depends on a calculation strategy. The formulas can be tested without a database and could be replaced for another country.',
+      },
+      {
+        title: 'A locked month stays locked',
+        body: 'A draft run can be recalculated freely. Once it is locked, the service rejects any attempt to calculate it again.',
+      },
+      {
+        title: 'Money is never a double',
+        body: 'Amounts use BigDecimal with explicit half-up rounding, so totals do not drift by a cent.',
+      },
+    ],
+    testing:
+      'Five unit tests cover EPF and ETF contributions, APIT tax slabs, overtime, no-pay and a full breakdown. All of them passed in December 2026.',
+    improvements: [
+      'Test the API and screens. Only the formulas have tests today.',
+      'Make the number of working days configurable. It is fixed at 22.',
+    ],
+    shots: [
+      { file: 'payroll-rules', alt: 'Payroll statutory rules page listing EPF, ETF and APIT values with their effective dates', caption: 'Statutory rules with effective dates' },
+    ],
+  },
+  {
+    slug: 'deskpilot',
+    name: 'DeskPilot',
+    kind: 'Multi-tenant customer support platform',
+    status: { label: 'In progress', tone: 'progress' },
+    stage: 'Design stage',
+    summary:
+      'A support desk where each company gets its own workspace for tickets, conversations and agents. It is in the design stage, so there is no demo yet.',
+    description:
+      'DeskPilot is a multi-tenant customer support platform in the design stage: the problem, planned features and open engineering questions.',
+    stack: [],
+    repos: [],
+    problem:
+      'Complaints arrive by phone, email and social media. Nobody can see which ones are still waiting, customers repeat themselves to each new person, and managers cannot measure response times. DeskPilot aims to give each company one isolated place to handle them.',
+    roles: [
+      { name: 'Customer', detail: 'Reports a problem, follows its status and rates the service.' },
+      { name: 'Support agent', detail: 'Replies to customers and resolves assigned tickets.' },
+      { name: 'Team leader', detail: 'Watches waiting times and steps in on escalations.' },
+      { name: 'Company administrator', detail: 'Sets up staff, rules and the company workspace.' },
+    ],
+    planned: [
+      'Ticket creation, tracking and file attachments',
+      'Priorities and customer–agent messaging',
+      'Automatic assignment with fair workload sharing',
+      'Real-time updates for agents',
+      'Response-time targets, warnings and escalation',
+      'Customer ratings, reports and audit logs',
+    ],
+    questions: [
+      {
+        title: 'How should companies be kept apart?',
+        body: 'OmniPOS checks the tenant inside each service. That works, but one forgotten check is a leak. The alternative is to filter by tenant at the data layer, so a query cannot skip it.',
+      },
+      {
+        title: 'What does fair assignment mean?',
+        body: 'Taking turns ignores how long tickets take. Counting open tickets ignores their priority. The rule has to be simple enough for a team leader to explain.',
+      },
+      {
+        title: 'Where is AI worth it?',
+        body: 'Suggesting a category, a priority or a draft reply could save agents time, including for messages in Sinhala and Tamil. An agent would confirm every suggestion. None of this is built.',
+      },
+    ],
+    shots: [],
+  },
+]
+
+/** Smaller work that does not need a case study. */
+export const smallerProjects = [
+  {
+    slug: 'student-management',
+    name: 'Student Management API',
+    detail: 'A layered Spring Boot service: create, read, update and delete for student records, tested with Postman.',
+    stack: ['Java 17', 'Spring Boot', 'Spring Data JPA', 'MySQL'],
+    repo: 'https://github.com/Mohammad-Riskhan/student-management-system',
+  },
+  {
+    slug: 'study-planner',
+    name: 'Study Planner',
+    detail: 'An early mobile prototype for subjects, tasks and exams. Storage is not connected and the app code is not published yet.',
+    stack: ['React Native', 'Expo', 'TypeScript'],
+  },
+]
+
+export const getProject = (slug) => projects.find((project) => project.slug === slug)
+
+const names = Object.fromEntries([...projects, ...smallerProjects].map(({ slug, name }) => [slug, name]))
+export const projectName = (slug) => names[slug]

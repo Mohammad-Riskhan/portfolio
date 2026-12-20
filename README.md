@@ -1,26 +1,40 @@
-# Mohammad Riskhan — Portfolio
+# Portfolio of Mohammad Riskhan
 
-A responsive React portfolio built with Vite, Tailwind CSS, and Lucide React. It presents Mohammad's full-stack engineering profile, CV-matched project work and skills, education, and contact details.
+Source of [riskhan.me](https://riskhan.me): project case studies, skills and contact details.
 
-## Development
+Built with React 19, React Router, Vite and plain CSS. Every page is prerendered to static HTML, so it can be hosted on any static server.
+
+## Run it
+
+Requires Node 22.12 or newer.
 
 ```sh
 npm install
-npm run dev
+npm run dev       # development server
+npm run check     # lint, tests and production build
+npm run preview   # serve the production build
+npm run cv        # rebuild the CV PDF from cv/cv.html
 ```
 
-## Validation
+## Edit the content
 
-```sh
-npm run lint
-npm run build
-```
+| To change | Edit |
+|---|---|
+| Name, email, links, education | `src/data/profile.js` |
+| Projects and case studies | `src/data/projects.js` |
+| Skills and their evidence | `src/data/skills.js` |
+| The three layers in "How I build" | `src/data/layers.js` |
+| Portrait | `public/portrait-480.webp` and `public/portrait-960.webp` (transparent, 960 × 1042) |
+| CV | `cv/cv.html`, then run `npm run cv` |
+| Colours, type and spacing | `src/styles/tokens.css` |
 
-## Structure
+Content rules, enforced by tests where possible:
 
-- `src/components/` — modular page sections and reusable project/skill components
-- `src/App.css` — responsive layout, theme, and portfolio-specific styles
-- `src/index.css` — global styles and Tailwind import
-- `public/Riskhan_CV.pdf` — downloadable CV used by the navigation and hero buttons
+- A skill must name a project that uses it.
+- A project without code cannot list features or technologies.
+- Work that is not built yet goes in `planned`.
 
-The Skills section filters skill groups by domain. Project cards link to the GitHub profile, and the POS project includes its live deployment link.
+## More
+
+- [Architecture and decisions](docs/architecture.md)
+- [Deployment, headers and rollback](docs/deployment.md)

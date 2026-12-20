@@ -92,6 +92,7 @@ export const projects = [
     description:
       'Yummy POS is a restaurant point of sale built with Spring Boot, MySQL and React: recipe-based stock, kitchen tickets, row locking and API tests.',
     stack: ['Java 17', 'Spring Boot 4.2', 'Spring Security', 'Flyway', 'MySQL', 'React 19', 'TanStack Query', 'Formik', 'shadcn/ui', 'Tailwind CSS'],
+    live: { url: 'https://yummy.riskhan.me', label: 'Open the website', note: 'The backend is not online yet, so signing in does not work for now.' },
     repos: [
       { url: 'https://github.com/Mohammad-Riskhan/yummy-hotel-backend/tree/development', label: 'Backend on GitHub' },
       { url: 'https://github.com/Mohammad-Riskhan/yummy-hotel/tree/development', label: 'Frontend on GitHub' },

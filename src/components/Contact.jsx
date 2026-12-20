@@ -1,43 +1,41 @@
-import Icon from './Icons.jsx'
+import { useState } from 'react'
+import { profile } from '../data/profile.js'
+import { ExternalLink } from './ExternalLink.jsx'
+import { Icon } from './Icon.jsx'
+import { SectionHeading } from './SectionHeading.jsx'
 
-function Contact() {
+export function Contact() {
+  const [message, setMessage] = useState('')
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setMessage('Email address copied')
+    } catch {
+      setMessage('Copying is blocked in this browser. Select the address instead.')
+    }
+  }
+
   return (
-    <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
-      <div className="contact-glow" aria-hidden="true" />
-      <div className="contact-copy">
-        <span className="section-index">06 / CONTACT</span>
-        <h2 id="contact-title">Let&apos;s build<br /><span>what&apos;s next.</span></h2>
-        <p>I&apos;m always open to connecting with people working on thoughtful software and AI.</p>
-      </div>
-      <div className="contact-links">
-        <a className="contact-link" href="mailto:mohriskhan1201@gmail.com">
-          <span className="contact-link-icon"><Icon name="mail" size={19} /></span>
-          <span><small>EMAIL ME</small><strong>mohriskhan1201@gmail.com</strong></span>
-          <Icon className="contact-link-arrow" name="arrow" size={18} />
-        </a>
-        <a className="contact-link" href="tel:+94782678178">
-          <span className="contact-link-icon"><Icon name="phone" size={19} /></span>
-          <span><small>CALL ME</small><strong>+94 78 267 8178</strong></span>
-          <Icon className="contact-link-arrow" name="arrow" size={18} />
-        </a>
-        <a className="contact-link" href="https://www.linkedin.com/in/mohammad-riskhan" target="_blank" rel="noreferrer">
-          <span className="contact-link-icon"><Icon name="linkedin" size={19} /></span>
-          <span><small>CONNECT ON</small><strong>LinkedIn</strong></span>
-          <Icon className="contact-link-arrow" name="arrow" size={18} />
-        </a>
-        <a className="contact-link" href="https://github.com/Mohammad-Riskhan" target="_blank" rel="noreferrer">
-          <span className="contact-link-icon"><Icon name="github" size={19} /></span>
-          <span><small>EXPLORE MY CODE</small><strong>GitHub</strong></span>
-          <Icon className="contact-link-arrow" name="arrow" size={18} />
-        </a>
-        <a className="contact-link" href="https://posgleaming-haupia-648571.netlify.app" target="_blank" rel="noreferrer">
-          <span className="contact-link-icon"><Icon name="globe" size={19} /></span>
-          <span><small>PORTFOLIO WEBSITE</small><strong>Visit my portfolio</strong></span>
-          <Icon className="contact-link-arrow" name="arrow" size={18} />
-        </a>
+    <section aria-labelledby="contact-title" className="section wrap" id="contact">
+      <SectionHeading id="contact-title" title="Contact">
+        Hiring an intern or junior engineer? Email is the best way to reach me.
+      </SectionHeading>
+      <div className="contact">
+        <div>
+          <a className="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div className="actions">
+            <a className="button" href={`mailto:${profile.email}`}>Write an email</a>
+            <button className="button button--quiet" onClick={copyEmail} type="button">Copy address</button>
+            <span role="status">{message}</span>
+          </div>
+        </div>
+        <ul className="contact__links">
+          <li><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink></li>
+          <li><ExternalLink href={profile.github}>GitHub</ExternalLink></li>
+          <li><a download href={profile.cv}>Download CV (PDF) <Icon name="download" size={18} /></a></li>
+        </ul>
       </div>
     </section>
   )
 }
-
-export default Contact

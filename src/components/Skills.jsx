@@ -1,91 +1,40 @@
-import { useState } from 'react'
-import Icon from './Icons.jsx'
-import SkillBadge from './SkillBadge.jsx'
+import { LEVELS, skillGroups } from '../data/skills.js'
+import { SectionHeading } from './SectionHeading.jsx'
 
-const groups = [
-  {
-    category: 'Languages',
-    icon: 'code',
-    title: 'Programming languages',
-    skills: ['Java', 'Java EE', 'JavaScript', 'TypeScript', 'Python'],
-  },
-  {
-    category: 'Frontend',
-    icon: 'monitor',
-    title: 'Frontend & mobile',
-    skills: ['React.js', 'React Native', 'Tailwind CSS', 'HTML5', 'CSS3'],
-  },
-  {
-    category: 'Backend',
-    icon: 'server',
-    title: 'Backend & APIs',
-    skills: ['Spring Boot', 'Node.js', 'Express.js', 'Servlets', 'JSP', 'RESTful APIs'],
-  },
-  {
-    category: 'Data',
-    icon: 'database',
-    title: 'Databases & storage',
-    skills: ['MySQL', 'PostgreSQL'],
-  },
-  {
-    category: 'DevOps',
-    icon: 'git',
-    title: 'DevOps, cloud & deployment',
-    skills: ['AWS', 'Docker', 'CI/CD Pipelines', 'Git', 'GitHub', 'Postman'],
-  },
-  {
-    category: 'Core',
-    icon: 'workflow',
-    title: 'Core concepts',
-    skills: ['Object-Oriented Programming (OOP)', 'Microservices Architecture', 'CRUD Development'],
-  },
-]
-
-const filters = ['All', ...groups.map(({ category }) => category)]
-
-function Skills() {
-  const [activeFilter, setActiveFilter] = useState('All')
-  const visibleGroups = activeFilter === 'All'
-    ? groups
-    : groups.filter(({ category }) => category === activeFilter)
-
+/** The roles repeat what the elements mean, because the phone layout turns the table into blocks. */
+export function Skills() {
   return (
-    <section className="content-section section-wrap" id="skills" aria-labelledby="skills-title">
-      <div className="section-heading section-heading-row">
-        <div>
-          <span className="section-index">02 / TOOLKIT</span>
-          <h2 id="skills-title">A practical <span>foundation.</span></h2>
-        </div>
-        <p className="section-intro">Technologies and engineering fundamentals from my full-stack software development toolkit.</p>
-      </div>
-      <div className="skill-filters" role="group" aria-label="Filter skills by domain">
-        {filters.map((filter) => (
-          <button
-            aria-pressed={activeFilter === filter}
-            className={`skill-filter${activeFilter === filter ? ' is-active' : ''}`}
-            key={filter}
-            onClick={() => setActiveFilter(filter)}
-            type="button"
-          >
-            {filter}
-          </button>
-        ))}
-      </div>
-      <div className="skills-grid">
-        {visibleGroups.map((group) => (
-          <article className="skill-group" key={group.category}>
-            <div className="skill-group-heading">
-              <span className="skill-icon"><Icon name={group.icon} size={17} /></span>
-              <h3>{group.title}</h3>
-            </div>
-            <div className="skill-badges">
-              {group.skills.map((skill) => <SkillBadge key={skill}>{skill}</SkillBadge>)}
-            </div>
-          </article>
-        ))}
-      </div>
+    <section aria-labelledby="skills-title" className="section wrap" id="skills">
+      <SectionHeading id="skills-title" title="Skills">
+        Each one comes from a project on this site, sorted by how well I know it.
+      </SectionHeading>
+      <table className="skills" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Area</th>
+            {Object.entries(LEVELS).map(([level, label]) => (
+              <th key={level} role="columnheader" scope="col">{label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {skillGroups.map(({ title, skills }) => (
+            <tr key={title} role="row">
+              <th role="rowheader" scope="row">{title}</th>
+              {Object.entries(LEVELS).map(([level, label]) => {
+                const matching = skills.filter((skill) => skill.level === level)
+                return (
+                  <td data-empty={matching.length === 0} data-label={label} data-level={level} key={level} role="cell">
+                    {matching.length > 0
+                      ? <ul>{matching.map(({ name }) => <li key={name}>{name}</li>)}</ul>
+                      : <span className="visually-hidden">None listed</span>}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   )
 }
-
-export default Skills

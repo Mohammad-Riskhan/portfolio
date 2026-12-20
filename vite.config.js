@@ -1,8 +1,12 @@
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
+  // Keep the font as a file so it can be preloaded and cached.
+  build: { assetsInlineLimit: 0 },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './tests/setup.js',
+  },
 })

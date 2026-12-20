@@ -1,0 +1,63 @@
+.wrap { margin-inline: auto; max-width: 1180px; padding-inline: clamp(1.1rem, 4vw, 2rem); }
+.section { padding-top: var(--space-6); }
+.section-heading { display: grid; gap: 0.6rem; margin-bottom: var(--space-4); }
+.section-heading p { color: var(--ink-soft); font-size: var(--text-lg); }
+
+.skip-link {
+  background: var(--button);
+  color: var(--on-button);
+  left: 1rem;
+  padding: 0.7rem 1rem;
+  position: fixed;
+  top: -5rem;
+  z-index: 20;
+}
+.skip-link:focus { color: var(--on-button); top: 1rem; }
+
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header__row { align-items: center; display: flex; gap: 0.5rem; min-height: 4.25rem; }
+.site-name { font-stretch: 112%; font-weight: 700; margin-right: auto; text-decoration: none; }
+.site-nav ul { align-items: center; display: flex; gap: 0.2rem; }
+.site-nav a { border-radius: var(--radius); display: block; padding: 0.55rem 0.8rem; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.site-nav .site-nav__cv { border: 1px solid var(--rule-strong); font-weight: 600; margin-left: 0.5rem; }
+
+.icon-button {
+  align-items: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  display: inline-flex;
+  height: 2.75rem;
+  justify-content: center;
+  width: 2.75rem;
+}
+.icon-button:hover { border-color: var(--rule-strong); }
+.menu-button { display: none; }
+.theme-toggle__sun, :root[data-theme='dark'] .theme-toggle__moon { display: none; }
+:root[data-theme='dark'] .theme-toggle__sun { display: block; }
+
+.site-footer { border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: var(--text-sm); margin-top: var(--space-6); }
+.site-footer__row { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: space-between; padding-block: 1.5rem; }
+
+@media (max-width: 860px) {
+  .menu-button { display: inline-flex; }
+  .site-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+    display: none;
+    inset: 100% 0 auto;
+    padding: 0.5rem clamp(0.3rem, 3vw, 1.2rem) 1.2rem;
+    position: absolute;
+  }
+  .site-nav[data-open='true'] { display: block; }
+  .site-nav ul { align-items: stretch; flex-direction: column; }
+  .site-nav a { font-size: var(--text-lg); }
+  .site-nav .site-nav__cv { margin: 0.5rem 0.8rem 0; text-align: center; }
+}

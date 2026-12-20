@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mohammad Riskhan - CV</title>
+    <style>
+      @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'); }
+      @page { size: A4; margin: 11mm 14mm; }
+      * { box-sizing: border-box; margin: 0; }
+      body { color: #10201b; font: 9.2pt/1.36 Archivo, Arial, sans-serif; }
+      h1 { font-size: 22pt; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.1; }
+      h2 { border-bottom: 1.2pt solid #0a6448; color: #0a6448; font-size: 11pt; margin: 9pt 0 4pt; padding-bottom: 2pt; }
+      h3 { font-size: 10.2pt; }
+      .role { font-size: 11.5pt; font-weight: 600; margin: 2pt 0 4pt; }
+      .row { display: flex; justify-content: space-between; gap: 12pt; }
+      .entry { break-inside: avoid; margin-bottom: 5pt; }
+      .soft { color: #4a5c55; }
+      ul { margin: 2pt 0 0; padding-left: 12pt; }
+      a { color: inherit; }
+      dl { display: grid; gap: 2pt 10pt; grid-template-columns: 92pt 1fr; }
+      dt { font-weight: 650; }
+      dd { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Mohammad Riskhan</h1>
+    <p class="role">Software Engineer | Java, Spring Boot &amp; React</p>
+    <p>
+      Colombo, Sri Lanka | <a href="mailto:mohriskhan1201@gmail.com">mohriskhan1201@gmail.com</a> |
+      <a href="https://riskhan.me">riskhan.me</a> |
+      <a href="https://github.com/Mohammad-Riskhan">github.com/Mohammad-Riskhan</a> |
+      <a href="https://www.linkedin.com/in/mohammad-riskhan">linkedin.com/in/mohammad-riskhan</a>
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+      Software engineering graduate who builds full-stack business applications with Java, Spring Boot, React and MySQL.
+      Projects include a live multi-tenant point of sale, a restaurant system and a Sri Lankan payroll engine. Looking for
+      an internship or entry-level software engineering role.
+    </p>
+
+    <h2>Skills</h2>
+    <dl>
+      <dt>Core</dt><dd>Java, Spring Boot, React, JavaScript, MySQL, Git, GitHub</dd>
+      <dt>Backend and data</dt><dd>Spring Security, JWT, Spring Data JPA, Hibernate, REST APIs, SQL, Flyway, JUnit, Maven</dd>
+      <dt>Frontend</dt><dd>HTML, CSS, Tailwind CSS, TanStack Query, Formik, Yup, Vite</dd>
+      <dt>Tools</dt><dd>Postman, ESLint, Cloudflare, Claude Code</dd>
+      <dt>Learning</dt><dd>TypeScript, React Native (Expo), Docker, GitHub Actions</dd>
+    </dl>
+
+    <h2>Projects</h2>
+    <div class="entry">
+      <div class="row"><h3>OmniPOS, multi-tenant cloud point of sale</h3><a href="https://pos.riskhan.me">pos.riskhan.me</a></div>
+      <p class="soft">Java 17, Spring Boot 3.4, Spring Security, JWT, MySQL, React, Tailwind CSS</p>
+      <ul>
+        <li>Hosts many shops in one deployment. The server takes the business ID from the signed-in user and checks it on every record.</li>
+        <li>Tracks stock in delivery batches and sells from the oldest first, inside a single database transaction.</li>
+        <li>Separate areas for the platform admin, business owners and cashiers, with subscription plans that control access.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><h3>Yummy POS, restaurant point of sale</h3><span>In progress</span></div>
+      <p class="soft">Java 17, Spring Boot 4.2, Flyway, MySQL, React, TanStack Query, shadcn/ui</p>
+      <ul>
+        <li>Links dishes to recipes, so sending an order to the kitchen deducts ingredients and records each stock movement.</li>
+        <li>Locks rows in a fixed order to protect stock when several orders arrive together.</li>
+        <li>49 API tests run against a real MySQL database.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><h3>Payroll System for Sri Lanka</h3><span>In progress</span></div>
+      <p class="soft">Java 17, Spring Boot, Hibernate Envers, Flyway, MySQL, React</p>
+      <ul>
+        <li>Calculates EPF, ETF, progressive APIT tax, overtime and no-pay from rules stored with effective dates.</li>
+        <li>Prevents recalculation of locked payroll months. Unit tests cover the statutory formulas.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><h3>DeskPilot, multi-tenant customer support platform</h3><span>In progress, design stage</span></div>
+      <p>Designing isolated company workspaces with ticketing, agent assignment and response-time targets.</p>
+    </div>
+    <div class="entry">
+      <div class="row"><h3>Student Management API</h3><a href="https://github.com/Mohammad-Riskhan/student-management-system">GitHub</a></div>
+      <p>REST service for student records with Spring Boot, Spring Data JPA and MySQL.</p>
+    </div>
+
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="row"><h3>BSc (Hons) Software Engineering</h3><span>Graduated 2026, Second Class Upper Division</span></div>
+      <p>Edge Hill University (UK), studied at the Asian Institute of Business &amp; Science (AIBS), Colombo</p>
+      <p class="soft">Object-oriented programming, web and enterprise application development, database management systems, embedded systems</p>
+    </div>
+    <div class="entry">
+      <div class="row"><h3>HND in Software Engineering</h3><span>Completed</span></div>
+      <p>Asian Institute of Business &amp; Science (AIBS), Colombo</p>
+    </div>
+
+    <h2>Training</h2>
+    <div class="entry">
+      <h3>Web development intern, CodeAlpha internship programme</h3>
+      <p>Completed assigned web development tasks, built responsive interfaces and submitted technical documentation.</p>
+    </div>
+  </body>
+</html>

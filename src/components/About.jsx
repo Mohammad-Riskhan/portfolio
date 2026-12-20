@@ -1,33 +1,40 @@
-import Icon from './Icons.jsx'
+import { education } from '../data/profile.js'
+import { SectionHeading } from './SectionHeading.jsx'
 
-function About() {
+export function About() {
   return (
-    <section className="content-section section-wrap about-section" id="about" aria-labelledby="about-title">
-      <div className="section-heading">
-        <span className="section-index">01 / ABOUT</span>
-        <h2 id="about-title">Grounded in engineering.<br /><span>Driven by what&apos;s next.</span></h2>
-      </div>
-      <div className="about-content">
-        <p>
-          I&apos;m a Software Engineering graduate with a <strong>BSc (Hons) in
-          Software Engineering, Second Class Upper Division</strong>. I build
-          production-ready web and mobile applications, connecting responsive
-          interfaces with APIs, backend services, and data systems.
-        </p>
-        <p>
-          My toolkit spans React, React Native, Java EE, Spring Boot, and
-          Node.js, supported by MySQL and PostgreSQL. I&apos;m seeking an
-          internship or junior role where I can contribute clean code and
-          scalable architecture while growing as a full-stack developer and
-          aspiring AI engineer.
-        </p>
-        <div className="about-note">
-          <Icon name="sparkles" size={18} />
-          <span>Focused on <strong>clean code, scalable architecture,</strong> and <strong>continuous delivery.</strong></span>
+    <section aria-labelledby="about-title" className="section wrap" id="about">
+      <SectionHeading id="about-title" title="About me">
+        A software engineering graduate in Colombo who likes getting the details right.
+      </SectionHeading>
+      <div className="about">
+        <div className="prose">
+          <p>
+            Most of what I build is business software, where a wrong total or a missing item is a real problem for
+            someone at a till or on payday.
+          </p>
+          <p>
+            That is why I care about the parts users never see: a sale that either completes or changes nothing, data
+            that stays inside the right company, and old records that do not change when a price does.
+          </p>
+          <p>
+            I work mainly in Java and Spring Boot with React on the front end, and I take projects from database design
+            to the finished screen.
+          </p>
+        </div>
+        <div className="education" id="education">
+          <h3>Education</h3>
+          <ol>
+            {education.map((item) => (
+              <li key={item.title}>
+                <h4>{item.title}</h4>
+                <p className="education__status">{item.status}</p>
+                <p>{item.place}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
   )
 }
-
-export default About

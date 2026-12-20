@@ -1,8 +1,10 @@
 # Deployment
 
-`npm run build` writes the site to `dist/`. Nothing in this repository deploys automatically.
+`npm run build` writes the site to `dist/`. Every push to `main` runs the checks in `.github/workflows/ci.yml`. If they pass, the build is uploaded over SFTP. Files are never deleted from the server, and the upload stops if the target folder has no `index.html`.
 
-## Before deploying
+The upload needs these repository secrets: `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`.
+
+## Deploying by hand
 
 1. Run `npm run check`.
 2. Keep a copy of the files that are live now. They match the Git tag `pre-redesign-snapshot`, which exists only in the local repository because it contains old CVs.

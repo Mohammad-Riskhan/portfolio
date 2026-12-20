@@ -13,7 +13,6 @@ export const profile = {
   email: 'mohriskhan1201@gmail.com',
   github: 'https://github.com/Mohammad-Riskhan',
   linkedin: 'https://www.linkedin.com/in/mohammad-riskhan',
-  portraitCredit: 'Chanaka Liyanarachchi Photography',
   cv: '/Mohammad_Riskhan_CV.pdf',
 }
 

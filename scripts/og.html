@@ -1,11 +1,12 @@
 <!doctype html>
 <style>
 @font-face{font-family:A;font-weight:100 900;font-stretch:62% 125%;src:url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2')}
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#eceef3;color:#15151f;font-family:A;position:relative;overflow:hidden}
-.t{position:absolute;left:72px;top:168px}h1{font-size:88px;line-height:1;letter-spacing:-.035em;font-stretch:118%;font-weight:700}
-p{font-size:34px;font-weight:600;margin-top:26px}p.r{color:#6b35a0;font-weight:700}
-.p{position:absolute;right:64px;top:70px;width:440px;height:560px;border-radius:28px 28px 0 0;background:linear-gradient(170deg,#dfc9f3,#c7a3e6 55%)}
-img{position:absolute;right:40px;bottom:0;width:530px}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:radial-gradient(800px 520px at 62% 42%,#10394a,transparent),#04141b;color:#f5ede6;font-family:A;position:relative;overflow:hidden}
+.s{position:absolute;inset:0;perspective:700px;perspective-origin:74% 46%}.s i{position:absolute;left:74%;top:50%;width:480px;height:660px;margin:-330px 0 0 -240px;border:3px solid;border-color:#3f8ba3 #ff7a45 #ff7a45 #3f8ba3;box-shadow:0 0 30px #ff7a4573,inset 0 0 30px #ff7a4547}
+.t{position:absolute;left:64px;top:128px}h1{font-size:150px;line-height:.86;font-stretch:62%;font-weight:750;text-transform:uppercase}
+p{font-size:34px;font-weight:600;margin-top:12px}p.r{color:#ff8f5e;font-weight:700;margin-top:34px}
+img{position:absolute;left:640px;bottom:0;height:600px}
 </style>
-<div class="t"><h1>Mohammad<br>Riskhan</h1><p class="r">Software Engineer</p><p style="margin-top:10px">Java, Spring Boot, React</p></div>
-<div class="p"></div><img src="../public/portrait-960.webp" alt="">
+<div class="s"></div><img src="../public/portrait-880.webp" alt="">
+<div class="t"><h1>Mohammad<br>Riskhan</h1><p class="r">Software Engineer</p><p>Java, Spring Boot, React</p></div>
+<script>document.querySelector('.s').innerHTML=[0,1,2,3,4,5,6].map(n=>`<i style="opacity:${1-n*.1};transform:translateZ(${-n*260}px) rotate(${n*4}deg)"></i>`).join('')</script>

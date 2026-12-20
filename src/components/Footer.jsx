@@ -5,7 +5,6 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap site-footer__row">
         <p>{profile.name}, {profile.location}</p>
-        <p>Portrait by {profile.portraitCredit}</p>
       </div>
     </footer>
   )

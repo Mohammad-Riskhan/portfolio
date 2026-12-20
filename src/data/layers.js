@@ -10,14 +10,14 @@ export const layers = [
   {
     name: 'Rules',
     tool: 'Spring Boot',
-    tone: 'dark',
+    tone: 'wine',
     purpose: 'What is allowed, and what happens next.',
     example: 'In OmniPOS, the server checks who is signed in and which shop they belong to before it touches any stock.',
   },
   {
     name: 'Data',
     tool: 'MySQL',
-    tone: 'lilac',
+    tone: 'ember',
     purpose: 'What is remembered.',
     example: 'In OmniPOS, every delivery is saved with its own quantity, price and date.',
   },

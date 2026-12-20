@@ -24,7 +24,7 @@ npm run cv        # rebuild the CV PDF from cv/cv.html
 | Projects and case studies | `src/data/projects.js` |
 | Skills and their evidence | `src/data/skills.js` |
 | The three layers in "How I build" | `src/data/layers.js` |
-| Portrait | `public/portrait-480.webp` and `public/portrait-960.webp` (transparent, 960 × 1042) |
+| Portrait | `public/portrait-520.webp` and `public/portrait-880.webp` (transparent, 880 × 1040) |
 | CV | `cv/cv.html`, then run `npm run cv` |
 | Colours, type and spacing | `src/styles/tokens.css` |
 

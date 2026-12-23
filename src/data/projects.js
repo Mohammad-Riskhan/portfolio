@@ -164,12 +164,13 @@ export const projects = [
     slug: 'payroll',
     name: 'Payroll System',
     kind: 'Sri Lankan payroll and HR',
-    status: { label: 'In progress', tone: 'progress' },
+    status: { label: 'Live', tone: 'live' },
     summary:
       'Calculates EPF, ETF, APIT tax, overtime and no-pay from dated rules, and refuses to recalculate a month that has been locked.',
     description:
       'A Sri Lankan payroll system built with Spring Boot, MySQL and React: EPF, ETF and APIT calculation, dated statutory rules and locked payroll runs.',
     stack: ['Java 17', 'Spring Boot', 'Spring Security', 'JWT', 'Hibernate Envers', 'Flyway', 'MySQL', 'React 19', 'Vite'],
+    live: { url: 'https://payroll.riskhan.me', label: 'Open the live app', note: 'The live app opens at a sign-in page with a demo login.' },
     repos: [{ url: 'https://github.com/Mohammad-Riskhan/payroll-system', label: 'Source on GitHub' }],
     problem:
       'Sri Lankan payroll combines provident fund contributions, progressive income tax, overtime and unpaid leave. The rates change over time, but a payslip from last year must still show last year’s numbers.',

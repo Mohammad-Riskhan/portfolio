@@ -11,7 +11,7 @@ export function getMeta(pathname) {
     return {
       title: `${profile.name} | ${profile.role} | ${profile.focus}`,
       description:
-        'Software engineering graduate in Colombo building point-of-sale, restaurant and payroll systems with Java, Spring Boot, React and MySQL. Open to internships and entry-level roles.',
+        'Software engineering graduate in Colombo building support desk, point-of-sale, restaurant and payroll systems with Java, Spring Boot and React, deployed with CI/CD. Open to entry-level roles.',
       path: '/',
       index: true,
     }

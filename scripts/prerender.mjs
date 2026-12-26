@@ -30,7 +30,7 @@ const person = {
   jobTitle: profile.role,
   url: `${profile.siteUrl}/`,
   sameAs: [profile.github, profile.linkedin],
-  knowsAbout: ['Java', 'Spring Boot', 'React', 'JavaScript', 'MySQL'],
+  knowsAbout: ['Java', 'Spring Boot', 'React', 'TypeScript', 'MySQL', 'PostgreSQL', 'CI/CD'],
 }
 
 const font = (await readdir(path.join(dist, 'assets'))).find((file) => file.startsWith('archivo') && file.endsWith('.woff2'))

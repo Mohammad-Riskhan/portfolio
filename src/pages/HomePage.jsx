@@ -15,7 +15,7 @@ export function HomePage() {
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero__role">{profile.role}</p>
           <p className="hero__lead">
-            I build point-of-sale, restaurant and payroll software with Java, Spring Boot and React.
+            I build support desk, point-of-sale, restaurant and payroll software with Java, Spring Boot and React, and deploy it with CI/CD.
           </p>
           <p className="actions">
             <a className="button" href="#projects">See my projects</a>

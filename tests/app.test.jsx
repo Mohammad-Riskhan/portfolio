@@ -15,11 +15,11 @@ describe('home page', () => {
     for (const { name } of projects) expect(screen.getByRole('heading', { level: 3, name })).toBeTruthy()
   })
 
-  it('labels DeskPilot as unbuilt', () => {
+  it('lists DeskPilot first, with its live demo', () => {
     open('/')
-    const card = screen.getByRole('heading', { level: 3, name: 'DeskPilot' }).closest('article')
-    expect(within(card).getByText('In progress: design stage')).toBeTruthy()
-    expect(within(card).getByText('Planned, not built yet')).toBeTruthy()
+    const card = screen.getAllByRole('article')[0]
+    expect(within(card).getByRole('heading', { level: 3, name: 'DeskPilot' })).toBeTruthy()
+    expect(within(card).getByRole('link', { name: /Open the live demo/ }).getAttribute('href')).toBe('https://deskpilot.riskhan.me')
   })
 
   it('shows the portrait with a description', () => {

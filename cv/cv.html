@@ -5,26 +5,29 @@
     <title>Mohammad Riskhan - CV</title>
     <style>
       @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'); }
-      @page { size: A4; margin: 11mm 14mm; }
+      @page { size: A4; margin: 9mm 12mm; }
       * { box-sizing: border-box; margin: 0; }
-      body { color: #10201b; font: 9.2pt/1.36 Archivo, Arial, sans-serif; }
+      body { color: #111b20; font: 8.7pt/1.3 Archivo, Arial, sans-serif; }
       h1 { font-size: 22pt; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.1; }
-      h2 { border-bottom: 1.2pt solid #0a6448; color: #0a6448; font-size: 11pt; margin: 9pt 0 4pt; padding-bottom: 2pt; }
-      h3 { font-size: 10.2pt; }
-      .role { font-size: 11.5pt; font-weight: 600; margin: 2pt 0 4pt; }
-      .row { display: flex; justify-content: space-between; gap: 12pt; }
-      .entry { break-inside: avoid; margin-bottom: 5pt; }
-      .soft { color: #4a5c55; }
-      ul { margin: 2pt 0 0; padding-left: 12pt; }
+      h2 { border-bottom: 1.2pt solid #0e4a5c; color: #0e4a5c; font-size: 10.5pt; margin: 7.5pt 0 3.5pt; padding-bottom: 1.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+      h3 { font-size: 9.8pt; }
+      .role { color: #b5451a; font-size: 11pt; font-weight: 650; margin: 1pt 0 3pt; }
+      .row { align-items: baseline; display: flex; gap: 10pt; justify-content: space-between; }
+      .row > :last-child { flex: none; }
+      .entry { break-inside: avoid; margin-bottom: 4.5pt; }
+      .soft { color: #48585f; }
+      ul { margin: 1.5pt 0 0; padding-left: 11pt; }
+      li { margin-bottom: 0.6pt; }
       a { color: inherit; }
-      dl { display: grid; gap: 2pt 10pt; grid-template-columns: 92pt 1fr; }
+      dl { display: grid; gap: 1.6pt 10pt; grid-template-columns: 96pt 1fr; }
       dt { font-weight: 650; }
       dd { margin: 0; }
+      .small { display: grid; gap: 2pt 14pt; grid-template-columns: 1fr 1fr; }
     </style>
   </head>
   <body>
     <h1>Mohammad Riskhan</h1>
-    <p class="role">Software Engineer | Java, Spring Boot &amp; React</p>
+    <p class="role">Software Engineer | Java, Spring Boot, React | CI/CD and deployment</p>
     <p>
       Colombo, Sri Lanka | <a href="mailto:mohriskhan1201@gmail.com">mohriskhan1201@gmail.com</a> |
       <a href="https://riskhan.me">riskhan.me</a> |
@@ -34,61 +37,79 @@
 
     <h2>Summary</h2>
     <p>
-      Software engineering graduate who builds full-stack business applications with Java, Spring Boot, React and MySQL.
-      Projects include a live multi-tenant point of sale, a restaurant system and a Sri Lankan payroll engine. Looking for
-      an internship or entry-level software engineering role.
+      Software engineering graduate who builds and deploys full-stack business applications with Java, Spring Boot, React,
+      MySQL and PostgreSQL. Four of my systems are live online: a customer support platform, a multi-tenant point of sale,
+      a restaurant system and a Sri Lankan payroll system. Each is tested and deployed through a GitHub Actions pipeline to a
+      Linux server on AWS. Looking for an internship or entry-level software engineering role.
     </p>
 
     <h2>Skills</h2>
     <dl>
-      <dt>Core</dt><dd>Java, Spring Boot, React, JavaScript, MySQL, Git, GitHub</dd>
-      <dt>Backend and data</dt><dd>Spring Security, JWT, Spring Data JPA, Hibernate, REST APIs, SQL, Flyway, JUnit, Maven</dd>
-      <dt>Frontend</dt><dd>HTML, CSS, Tailwind CSS, TanStack Query, Formik, Yup, Vite</dd>
-      <dt>Tools</dt><dd>Postman, ESLint, Cloudflare, Claude Code</dd>
-      <dt>Learning</dt><dd>TypeScript, React Native (Expo), Docker, GitHub Actions</dd>
+      <dt>Languages</dt><dd>Java, JavaScript, TypeScript, SQL</dd>
+      <dt>Backend</dt><dd>Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, REST APIs, WebSocket (STOMP), Maven</dd>
+      <dt>Frontend</dt><dd>React, HTML, CSS, Tailwind CSS, TanStack Query, Formik, Vite</dd>
+      <dt>Databases</dt><dd>MySQL, PostgreSQL, Flyway migrations, transactions and row locking</dd>
+      <dt>DevOps</dt><dd>CI/CD with GitHub Actions, deployment to AWS EC2, Nginx, HTTPS, Linux (Ubuntu) commands, systemd, SSH, Cloudflare</dd>
+      <dt>Practices</dt><dd>Layered architecture, multi-tenant data isolation, API and unit testing with JUnit, Git and GitHub</dd>
+      <dt>AI and tools</dt><dd>Claude API integration, Claude Code, Postman, ESLint</dd>
+      <dt>Learning</dt><dd>Docker, React Native (Expo)</dd>
     </dl>
 
     <h2>Projects</h2>
+    <div class="entry">
+      <div class="row"><h3>DeskPilot, multi-tenant customer support platform</h3><a href="https://deskpilot.riskhan.me">deskpilot.riskhan.me</a></div>
+      <p class="soft">Java 17, Spring Boot 4.2, PostgreSQL, Flyway, WebSocket (STOMP), Claude API, React 19, TypeScript, GitHub Actions</p>
+      <ul>
+        <li>Help desk shared by many companies: every query filters by company, and records from another company answer 404.</li>
+        <li>Assigns tickets to the available agent with the fewest open tickets, tracks deadlines and escalates missed ones automatically.</li>
+        <li>Live updates over WebSocket, AI summaries and reply drafts in English, Sinhala and Tamil that an agent must approve.</li>
+        <li>83 backend tests run against PostgreSQL in GitHub Actions, which then deploys over SSH and restores the old version if the new one fails.</li>
+      </ul>
+    </div>
     <div class="entry">
       <div class="row"><h3>OmniPOS, multi-tenant cloud point of sale</h3><a href="https://pos.riskhan.me">pos.riskhan.me</a></div>
       <p class="soft">Java 17, Spring Boot 3.4, Spring Security, JWT, MySQL, React, Tailwind CSS</p>
       <ul>
         <li>Hosts many shops in one deployment. The server takes the business ID from the signed-in user and checks it on every record.</li>
-        <li>Tracks stock in delivery batches and sells from the oldest first, inside a single database transaction.</li>
-        <li>Separate areas for the platform admin, business owners and cashiers, with subscription plans that control access.</li>
+        <li>Tracks stock in delivery batches and sells from the oldest first. Separate areas for the platform admin, owners and cashiers.</li>
       </ul>
     </div>
     <div class="entry">
-      <div class="row"><h3>Yummy POS, restaurant point of sale</h3><span>In progress</span></div>
-      <p class="soft">Java 17, Spring Boot 4.2, Flyway, MySQL, React, TanStack Query, shadcn/ui</p>
+      <div class="row"><h3>Yummy POS, restaurant point of sale</h3><a href="https://yummy.riskhan.me">yummy.riskhan.me</a></div>
+      <p class="soft">Java 17, Spring Boot 4.2, Flyway, MySQL, React, TanStack Query, shadcn/ui, GitHub Actions</p>
       <ul>
         <li>Links dishes to recipes, so sending an order to the kitchen deducts ingredients and records each stock movement.</li>
-        <li>Locks rows in a fixed order to protect stock when several orders arrive together.</li>
-        <li>49 API tests run against a real MySQL database.</li>
+        <li>Bills, payments, refunds and discounts with manager approval, plus a dashboard and reports with CSV export.</li>
+        <li>76 API tests against MySQL run in a CI/CD pipeline before each deployment. Rows are locked in a fixed order to protect stock.</li>
       </ul>
     </div>
     <div class="entry">
-      <div class="row"><h3>Payroll System for Sri Lanka</h3><span>In progress</span></div>
-      <p class="soft">Java 17, Spring Boot, Hibernate Envers, Flyway, MySQL, React</p>
+      <div class="row"><h3>Payroll System for Sri Lanka</h3><a href="https://payroll.riskhan.me">payroll.riskhan.me</a></div>
+      <p class="soft">Java 17, Spring Boot, Hibernate Envers, Flyway, MySQL, React, GitHub Actions</p>
       <ul>
         <li>Calculates EPF, ETF, progressive APIT tax, overtime and no-pay from rules stored with effective dates.</li>
-        <li>Prevents recalculation of locked payroll months. Unit tests cover the statutory formulas.</li>
+        <li>Locks finished payroll months and keeps an audit trail. 52 tests run in a CI/CD pipeline before each deployment.</li>
       </ul>
     </div>
-    <div class="entry">
-      <div class="row"><h3>DeskPilot, multi-tenant customer support platform</h3><span>In progress, design stage</span></div>
-      <p>Designing isolated company workspaces with ticketing, agent assignment and response-time targets.</p>
-    </div>
-    <div class="entry">
-      <div class="row"><h3>Student Management API</h3><a href="https://github.com/Mohammad-Riskhan/student-management-system">GitHub</a></div>
-      <p>REST service for student records with Spring Boot, Spring Data JPA and MySQL.</p>
+    <div class="small">
+      <div class="entry">
+        <div class="row"><h3>Portfolio website</h3><a href="https://riskhan.me">riskhan.me</a></div>
+        <p>React and Vite, prerendered to static pages. Lint, tests and build run in GitHub Actions before upload over SFTP.</p>
+      </div>
+      <div class="entry">
+        <div class="row"><h3>Student Management API</h3><a href="https://github.com/Mohammad-Riskhan/student-management-system">GitHub</a></div>
+        <p>REST service for student records with Spring Boot, Spring Data JPA and MySQL, tested with Postman.</p>
+      </div>
+      <div class="entry">
+        <div class="row"><h3>Study Planner</h3><span>Early prototype</span></div>
+        <p>Mobile app for subjects, tasks and exams with React Native, Expo and TypeScript.</p>
+      </div>
     </div>
 
     <h2>Education</h2>
     <div class="entry">
       <div class="row"><h3>BSc (Hons) Software Engineering</h3><span>Graduated 2026, Second Class Upper Division</span></div>
       <p>Edge Hill University (UK), studied at the Asian Institute of Business &amp; Science (AIBS), Colombo</p>
-      <p class="soft">Object-oriented programming, web and enterprise application development, database management systems, embedded systems</p>
     </div>
     <div class="entry">
       <div class="row"><h3>HND in Software Engineering</h3><span>Completed</span></div>

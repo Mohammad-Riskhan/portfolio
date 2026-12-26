@@ -6,11 +6,104 @@
  */
 export const projects = [
   {
+    slug: 'deskpilot',
+    name: 'DeskPilot',
+    kind: 'Multi-tenant customer support platform',
+    status: { label: 'Live', tone: 'live' },
+    summary:
+      'A help desk that many companies share. Customers raise tickets, and agents, team leaders and admins answer them, with deadlines, live updates and AI help in English, Sinhala and Tamil.',
+    description:
+      'DeskPilot is a multi-tenant help desk built with Spring Boot, PostgreSQL and React: SLA timers, live updates, AI help and automated deployment.',
+    stack: ['Java 17', 'Spring Boot 4.2', 'PostgreSQL', 'React 19', 'TypeScript', 'Spring Security', 'JWT', 'Flyway', 'WebSocket (STOMP)', 'Claude API', 'TanStack Query', 'Tailwind CSS', 'GitHub Actions'],
+    live: { url: 'https://deskpilot.riskhan.me', label: 'Open the live demo', note: 'The sign-in page has a demo login for every role.' },
+    repos: [
+      { url: 'https://github.com/Mohammad-Riskhan/desk-pilot-backend', label: 'Backend on GitHub' },
+      { url: 'https://github.com/Mohammad-Riskhan/desk-pilot-frontend', label: 'Frontend on GitHub' },
+    ],
+    problem:
+      'Complaints arrive by phone, email and social media. Nobody can see which ones are still waiting, customers repeat themselves to each new person, and managers cannot measure response times. DeskPilot gives each company one isolated place to handle them.',
+    roles: [
+      { name: 'Customer', detail: 'Raises tickets with files, follows their status and rates the service.' },
+      { name: 'Support agent', detail: 'Works a live queue, replies to customers and leaves internal notes.' },
+      { name: 'Team leader', detail: 'Reassigns tickets, watches deadlines and reads reports and the audit log.' },
+      { name: 'Company administrator', detail: 'Manages staff, categories, deadlines and company settings.' },
+    ],
+    features: [
+      {
+        title: 'Tickets',
+        items: [
+          'Tickets with priorities and file attachments',
+          'A conversation on each ticket, with internal notes customers never see',
+          'Automatic assignment to the available agent with the fewest open tickets',
+        ],
+      },
+      {
+        title: 'Deadlines and updates',
+        items: [
+          'Response and resolution targets for each priority',
+          'A warning at 80% of the target and automatic escalation when it is missed',
+          'New tickets and messages appear without refreshing the page',
+        ],
+      },
+      {
+        title: 'AI help, using the Claude API',
+        items: [
+          'Suggested category and priority, and a flag for unhappy customers',
+          'Thread summaries and reply drafts in English, Sinhala and Tamil',
+          'An agent checks every draft. Nothing is sent automatically.',
+        ],
+      },
+      {
+        title: 'Control',
+        items: [
+          'Reports with CSV export, and customer ratings',
+          'An audit log that cannot be edited or deleted in the app',
+          'The whole interface in English, Sinhala and Tamil',
+        ],
+      },
+    ],
+    architecture: [
+      { name: 'React app', detail: 'TanStack Query hooks fetch data. A STOMP connection refreshes them when something changes.' },
+      { name: 'JWT filter', detail: 'Reads the user and company from the token, then loads the role from the database.' },
+      { name: 'Controllers', detail: 'Check the role with method security and validate DTOs.' },
+      { name: 'Services', detail: 'Pass the company to every query. A scheduled job checks deadlines every minute.' },
+      { name: 'PostgreSQL', detail: 'Flyway migrations. Every company-owned row carries a tenant ID.' },
+    ],
+    decisions: [
+      {
+        title: 'Every query carries the company',
+        body: 'The company comes from the signed-in user, and every repository query filters by it. A ticket from another company answers 404, as if it did not exist, instead of 403.',
+      },
+      {
+        title: 'Fair assignment that a team leader can explain',
+        body: 'A new ticket goes to the available agent for its category with the fewest open tickets. Agents switch their availability on and off, so nobody gets work while they are away.',
+      },
+      {
+        title: 'AI suggests, people decide',
+        body: 'Triage runs in the background, so creating a ticket never waits for the AI. Drafts are never sent automatically, and the app still works without an API key.',
+      },
+      {
+        title: 'A deploy that puts itself back',
+        body: 'GitHub Actions runs the tests against PostgreSQL, then deploys over SSH with a key that can only run one deploy script. If the new version does not answer, the server restores the old one.',
+      },
+    ],
+    testing:
+      '83 backend tests cover sign-in, tickets, assignment, deadlines, notifications, reports, the audit log, settings and the AI client. They run against PostgreSQL in GitHub Actions before every deployment, and the last run passed in December 2026.',
+    improvements: [
+      'Add tests to the frontend, which has none yet.',
+      'Undo database migrations when a deploy fails. Today only the application goes back to the old version.',
+    ],
+    shots: [
+      { file: 'deskpilot-ticket', alt: 'DeskPilot ticket marked open, escalated and unhappy customer, with the conversation, reply box, draft reply button and an overdue first response', caption: 'An escalated ticket with AI summary and reply draft buttons' },
+      { file: 'deskpilot-queue', alt: 'DeskPilot agent ticket queue listing four tickets with status, priority and time left before each deadline', caption: 'Agent queue with deadlines' },
+      { file: 'deskpilot-reports', alt: 'DeskPilot reports page with tickets created and resolved, SLA met, average response time, rating and a daily chart', caption: 'Reports for team leaders, with CSV export' },
+    ],
+  },
+  {
     slug: 'omnipos',
     name: 'OmniPOS',
     kind: 'Multi-tenant cloud point of sale',
     status: { label: 'Live', tone: 'live' },
-    flagship: true,
     summary:
       'Lets many shops share one system without seeing each other’s data. Owners manage stock and staff, cashiers sell, and a platform admin manages subscriptions.',
     description:
@@ -86,13 +179,13 @@ export const projects = [
     slug: 'yummy-pos',
     name: 'Yummy POS',
     kind: 'Restaurant point of sale',
-    status: { label: 'In progress', tone: 'progress' },
+    status: { label: 'Live', tone: 'live' },
     summary:
-      'Tables, kitchen tickets and recipes for one restaurant. Sending a dish to the kitchen takes its ingredients out of stock.',
+      'Tables, kitchen tickets, recipes, bills and reports for one restaurant. Sending a dish to the kitchen takes its ingredients out of stock.',
     description:
       'Yummy POS is a restaurant point of sale built with Spring Boot, MySQL and React: recipe-based stock, kitchen tickets, row locking and API tests.',
-    stack: ['Java 17', 'Spring Boot 4.2', 'Spring Security', 'Flyway', 'MySQL', 'React 19', 'TanStack Query', 'Formik', 'shadcn/ui', 'Tailwind CSS'],
-    live: { url: 'https://yummy.riskhan.me', label: 'Open the website', note: 'The backend is not online yet, so signing in does not work for now.' },
+    stack: ['Java 17', 'Spring Boot 4.2', 'Spring Security', 'Flyway', 'MySQL', 'React 19', 'TanStack Query', 'Formik', 'shadcn/ui', 'Tailwind CSS', 'GitHub Actions'],
+    live: { url: 'https://yummy.riskhan.me', label: 'Open the website', note: 'Signing in needs a staff account. There is no public demo login yet.' },
     repos: [
       { url: 'https://github.com/Mohammad-Riskhan/yummy-hotel-backend/tree/development', label: 'Backend on GitHub' },
       { url: 'https://github.com/Mohammad-Riskhan/yummy-hotel/tree/development', label: 'Frontend on GitHub' },
@@ -117,6 +210,14 @@ export const projects = [
         ],
       },
       {
+        title: 'Bills and reports',
+        items: [
+          'Discounts that need a manager’s approval',
+          'Payments, printed bills and refunds',
+          'A dashboard and reports with print and CSV export',
+        ],
+      },
+      {
         title: 'Access',
         items: [
           'Admin, manager and cashier roles',
@@ -125,7 +226,6 @@ export const projects = [
         ],
       },
     ],
-    planned: ['Discounts with manager approval', 'Payments, bills and refunds', 'Dashboard and reports'],
     architecture: [
       { name: 'React pages', detail: 'Pages arrange feature components. Nothing in the UI calls Axios directly.' },
       { name: 'Query hooks', detail: 'TanStack Query owns server data and refreshes what each action changed.' },
@@ -152,8 +252,8 @@ export const projects = [
       },
     ],
     testing:
-      '49 API tests run against a real MySQL database and cover sign-in, users, menu, stock and orders. All of them passed on a clean database in December 2026.',
-    improvements: ['Finish payments, so an order can be closed.', 'Add component tests to the frontend, which has none yet.'],
+      '76 API tests run against a real MySQL database and cover sign-in, users, menu, stock, orders, payments and reports. GitHub Actions runs them before every deployment, and the last run passed in December 2026.',
+    improvements: ['Add component tests to the frontend, which has none yet.', 'Offer a public demo login with sample data.'],
     shots: [
       { file: 'yummy-order', alt: 'Yummy POS order screen for Table 1 with a menu grid and two lines already sent to the kitchen', caption: 'Table order with lines sent to the kitchen' },
       { file: 'yummy-movements', alt: 'Yummy POS stock movement list showing ingredient changes, remaining stock and the order that caused each one', caption: 'Every ingredient change names the order behind it' },
@@ -169,7 +269,7 @@ export const projects = [
       'Calculates EPF, ETF, APIT tax, overtime and no-pay from dated rules, and refuses to recalculate a month that has been locked.',
     description:
       'A Sri Lankan payroll system built with Spring Boot, MySQL and React: EPF, ETF and APIT calculation, dated statutory rules and locked payroll runs.',
-    stack: ['Java 17', 'Spring Boot', 'Spring Security', 'JWT', 'Hibernate Envers', 'Flyway', 'MySQL', 'React 19', 'Vite'],
+    stack: ['Java 17', 'Spring Boot', 'Spring Security', 'JWT', 'Hibernate Envers', 'Flyway', 'MySQL', 'React 19', 'Vite', 'GitHub Actions'],
     live: { url: 'https://payroll.riskhan.me', label: 'Open the live app', note: 'The live app opens at a sign-in page with a demo login.' },
     repos: [{ url: 'https://github.com/Mohammad-Riskhan/payroll-system', label: 'Source on GitHub' }],
     problem:
@@ -222,58 +322,14 @@ export const projects = [
       },
     ],
     testing:
-      'Five unit tests cover EPF and ETF contributions, APIT tax slabs, overtime, no-pay and a full breakdown. All of them passed in December 2026.',
+      '52 tests cover the statutory calculations, sign-in, locked records, leave, salary components, employee self-service, validation, the audit trail and concurrent requests. GitHub Actions runs them before every deployment, and the last run passed in December 2026.',
     improvements: [
-      'Test the API and screens. Only the formulas have tests today.',
+      'Add tests to the frontend screens.',
       'Make the number of working days configurable. It is fixed at 22.',
     ],
     shots: [
       { file: 'payroll-rules', alt: 'Payroll statutory rules page listing EPF, ETF and APIT values with their effective dates', caption: 'Statutory rules with effective dates' },
     ],
-  },
-  {
-    slug: 'deskpilot',
-    name: 'DeskPilot',
-    kind: 'Multi-tenant customer support platform',
-    status: { label: 'In progress', tone: 'progress' },
-    stage: 'Design stage',
-    summary:
-      'A support desk where each company gets its own workspace for tickets, conversations and agents. It is in the design stage, so there is no demo yet.',
-    description:
-      'DeskPilot is a multi-tenant customer support platform in the design stage: the problem, planned features and open engineering questions.',
-    stack: [],
-    repos: [],
-    problem:
-      'Complaints arrive by phone, email and social media. Nobody can see which ones are still waiting, customers repeat themselves to each new person, and managers cannot measure response times. DeskPilot aims to give each company one isolated place to handle them.',
-    roles: [
-      { name: 'Customer', detail: 'Reports a problem, follows its status and rates the service.' },
-      { name: 'Support agent', detail: 'Replies to customers and resolves assigned tickets.' },
-      { name: 'Team leader', detail: 'Watches waiting times and steps in on escalations.' },
-      { name: 'Company administrator', detail: 'Sets up staff, rules and the company workspace.' },
-    ],
-    planned: [
-      'Ticket creation, tracking and file attachments',
-      'Priorities and customer–agent messaging',
-      'Automatic assignment with fair workload sharing',
-      'Real-time updates for agents',
-      'Response-time targets, warnings and escalation',
-      'Customer ratings, reports and audit logs',
-    ],
-    questions: [
-      {
-        title: 'How should companies be kept apart?',
-        body: 'OmniPOS checks the tenant inside each service. That works, but one forgotten check is a leak. The alternative is to filter by tenant at the data layer, so a query cannot skip it.',
-      },
-      {
-        title: 'What does fair assignment mean?',
-        body: 'Taking turns ignores how long tickets take. Counting open tickets ignores their priority. The rule has to be simple enough for a team leader to explain.',
-      },
-      {
-        title: 'Where is AI worth it?',
-        body: 'Suggesting a category, a priority or a draft reply could save agents time, including for messages in Sinhala and Tamil. An agent would confirm every suggestion. None of this is built.',
-      },
-    ],
-    shots: [],
   },
 ]
 
